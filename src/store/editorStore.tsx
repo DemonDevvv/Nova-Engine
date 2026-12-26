@@ -40,6 +40,7 @@ import type {
   VisualScriptNode,
 } from '../core/types';
 import { WebPreviewRuntime } from '../core/webPreviewRuntime';
+import { validateVisualScriptEdge } from '../core/visualGraphValidation';
 import { triggerJsonDownload, webStorageAdapter } from '../core/webStorage';
 
 const MAX_HISTORY = 50;
@@ -1285,26 +1286,26 @@ export const EditorProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const connectVisualPorts = useCallback(
     (graphId: string, edge: Omit<VisualScriptEdge, 'id'>) => {
+      const graph = projectRef.current.visualGraphs.find((item) => item.id === graphId);
+      if (!graph) {
+        notify('warn', 'No se puede conectar: el grafo ya no existe.');
+        return;
+      }
+      const issue = validateVisualScriptEdge(graph, edge);
+      if (issue) {
+        notify('warn', issue.message);
+        return;
+      }
       commitProject((prev) => ({
         ...prev,
-        visualGraphs: prev.visualGraphs.map((g) => {
-          if (g.id !== graphId) return g;
-          const dup = g.edges.some(
-            (e) =>
-              e.fromNodeId === edge.fromNodeId &&
-              e.fromPortId === edge.fromPortId &&
-              e.toNodeId === edge.toNodeId &&
-              e.toPortId === edge.toPortId
-          );
-          if (dup || edge.fromNodeId === edge.toNodeId) return g;
-          return {
-            ...g,
-            edges: [...g.edges, { ...edge, id: createId('edge') }],
-          };
-        }),
+        visualGraphs: prev.visualGraphs.map((item) =>
+          item.id === graphId
+            ? { ...item, edges: [...item.edges, { ...edge, id: createId('edge') }] }
+            : item
+        ),
       }));
     },
-    [commitProject]
+    [commitProject, notify]
   );
 
   const deleteVisualEdge = useCallback(
