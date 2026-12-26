@@ -1,0 +1,6 @@
+{
+  "name": "Nova Engine",
+  "description": "Prototipo funcional del editor 2D de Nova Engine con jerarquía ECS, viewport Canvas interactivo, inspector, assets, scripts Luau/Lua, visual scripting y timeline de animación.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
