@@ -4,6 +4,14 @@
 
 > Current status: the repository contains a functional web editor prototype (React + TypeScript + Canvas 2D). The native Rust runtime, wgpu renderer, Rapier2D physics, Kira audio, Luau VM and platform exporters are planned architecture and are not yet implemented.
 
+## Try the web editor
+
+Once the Pages deployment finishes, open:
+
+https://demonddevvv.github.io/Nova-Engine/
+
+The editor is configured as an installable Progressive Web App (PWA). On Android, open the site in Chrome and use **Install app** from the browser menu. The application shell and previously loaded files are cached for offline startup; online services and AI features still require an internet connection.
+
 ## Current prototype
 
 - Scene hierarchy and node editing.
@@ -28,9 +36,15 @@ Requirements: Node.js 20+ and npm.
 ```bash
 npm install
 npm run lint
+npm run test
 npm run build
 npm run dev
 ```
+
+## GitHub Actions
+
+- **Nova Engine CI** checks TypeScript, tests and the production build.
+- **Deploy Nova Engine PWA** builds the GitHub Pages version and publishes it automatically on pushes to `main`.
 
 ## Roadmap
 
