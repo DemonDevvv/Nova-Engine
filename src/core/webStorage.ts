@@ -83,7 +83,7 @@ export function validateProjectShape(parsed: unknown): ProjectData {
   const activeSceneId = scenes.some((scene) => scene.id === obj.activeSceneId)
     ? obj.activeSceneId as string
     : scenes[0].id;
-  const settings = isRecord(obj.settings) ? obj.settings : {};
+  const settings: Record<string, unknown> = isRecord(obj.settings) ? obj.settings : {};
   const finiteOr = (value: unknown, fallback: number) =>
     typeof value === 'number' && Number.isFinite(value) ? value : fallback;
 
