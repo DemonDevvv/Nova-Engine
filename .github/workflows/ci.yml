@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   web-prototype:
-    name: Typecheck and production build
+    name: Typecheck, tests and production build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,5 +30,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: TypeScript check
         run: npm run lint
+      - name: Unit tests
+        run: npm run test
       - name: Production build
         run: npm run build
