@@ -25,6 +25,10 @@ const graph: VisualScriptGraph = {
       outputs: [],
       params: {},
     },
+    {
+      id: 'source2', category: 'event', kind: 'event_ready', title: 'Ready 2', x: 0, y: 100,
+      inputs: [], outputs: [{ id: 'exec_out', label: 'Next', kind: 'exec' }], params: {},
+    },
   ],
   edges: [],
 };
@@ -66,6 +70,10 @@ test('rejects duplicate and occupied inputs', () => {
     fromNodeId: 'source', fromPortId: 'exec_out',
     toNodeId: 'target', toPortId: 'exec_in', kind: 'exec',
   })?.code, 'duplicate');
+  assert.equal(validateVisualScriptEdge(connected, {
+    fromNodeId: 'source2', fromPortId: 'exec_out',
+    toNodeId: 'target', toPortId: 'exec_in', kind: 'exec',
+  })?.code, 'occupied-input');
   assert.equal(validateVisualScriptEdge(connected, {
     fromNodeId: 'source', fromPortId: 'exec_out',
     toNodeId: 'target2', toPortId: 'exec_in', kind: 'exec',
